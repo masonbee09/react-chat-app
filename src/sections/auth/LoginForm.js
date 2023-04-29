@@ -6,6 +6,7 @@ import { yupResolver } from '@hookform/resolvers/yup';
 import { Alert, Button, IconButton, InputAdornment, Link, Stack } from '@mui/material';
 import { RHFTextField } from '../../components/hook-form';
 import { Eye, EyeSlash } from 'phosphor-react';
+import { Link as RouterLink } from 'react-router-dom';
 
 const LoginForm = () => {
 
@@ -61,7 +62,8 @@ const LoginForm = () => {
         )}}/>
         </Stack>
         <Stack alignItems={'flex-end'} sx={{my:2}}>
-            <Link variant='body2' color='inherit' underline='always'>Forgot Password?</Link>
+            <Link component={RouterLink} to='/auth/reset-password'
+             variant='body2' color='inherit' underline='always'>Forgot Password?</Link>
         </Stack>
         <Button fullWidth color='inherit' size='large' type='submit' variant='contained'
         sx={{bgcolor:'text.primary', color:(theme)=> theme.palette.mode === 'light' ?
